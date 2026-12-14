@@ -978,7 +978,7 @@ extension AppLaunchCoordinator: LCAppModelDelegate {
             let encoded = encodedData.map { "&script=\($0)" } ?? ""
             if jitEnabler == .StosDebugLC {
                 guard hasSharedApp(withScheme: "stosdebug") else {
-                    errorMessage = "StosDebug is not found. Please install it first and switch it to shared app."
+                    errorMessage = "lc.jitEnabler.stosDebugMissing".loc
                     return
                 }
                 if let url = URL(string: "stosdebug://enableJIT?bundleId=\(bundleIdentifier)&appName=\(appName)&pid=\(pid)&relaunchApp=false& forcePID=true\(encoded)") {
@@ -996,7 +996,7 @@ extension AppLaunchCoordinator: LCAppModelDelegate {
         }
         if jitEnabler == .StikJITLC {
             guard hasSharedApp(withScheme: "stikjit") else {
-                errorMessage = "StikDebug is not found. Please install it first and switch it to shared app."
+                errorMessage = "lc.jitEnabler.stikJITMissing".loc
                 return
             }
             Task { await openWebView(urlString: url.absoluteString) }

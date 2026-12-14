@@ -249,7 +249,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
     if (!LCSharedUtils.certificatePassword) {
 #if !TARGET_OS_SIMULATOR
         if(@available(iOS 26.0 ,*))  {
-            return @"JIT-less mode is required since iOS 26, and it needs the certificate that signed this app. Install this app with Zeus and let it use Zeus's certificate, or import a certificate in Settings.";
+            return NSLocalizedString(@"lc.bootstrap.requiresJitLessCertificate", nil);
         }
 #endif
         // First of all, let's check if we have JIT
@@ -257,7 +257,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
             usleep(1000*100);
         }
         if (!checkJITEnabled()) {
-            appError = @"JIT was not enabled. If you want to use zContainer without JIT, setup JITLess mode in settings.";
+            appError = NSLocalizedString(@"lc.bootstrap.jitNotEnabled", nil);
             return appError;
         }
     }
@@ -281,7 +281,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
     }
     
     if(!guestAppInfo) {
-        return @"App bundle not found! Unable to read LCAppInfo.plist.";
+        return NSLocalizedString(@"lc.bootstrap.appBundleNotFound", nil);
     }
     
     if([guestAppInfo[@"doUseLCBundleId"] boolValue] ) {
@@ -311,7 +311,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
     NSBundle *appBundle = [[NSBundle alloc] initWithPathForMainBundle:bundlePath];
     
     if(!appBundle) {
-        return @"App not found";
+        return NSLocalizedString(@"lc.bootstrap.appNotFound", nil);
     }
     
     // find container in Info.plist
@@ -321,7 +321,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
     }
 
     if(dataUUID == nil) {
-        return @"Container not found!";
+        return NSLocalizedString(@"lc.bootstrap.containerNotFound", nil);
     }
     
     if(isLiveProcess) {
@@ -361,7 +361,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
 
     // The executable path is used right below, so check it first
     if(!appBundle.executablePath) {
-        return @"App's executable path not found. Please try force re-signing or reinstalling this app.";
+        return NSLocalizedString(@"lc.bootstrap.executablePathNotFound", nil);
     }
 
     // Locate dyld image name address
@@ -396,14 +396,14 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
                 NSData* bookmarkData = container[@"bookmarkData"];
                 if(bookmarkData && [bookmarkData isKindOfClass:NSData.class]) {
                     // we will be killed by watchdog before timedout, so we set this error beforehand.
-                    [lcUserDefaults setObject:@"Bookmark resolution timed out. Is the data storage offline?" forKey:@"error"];
+                    [lcUserDefaults setObject:NSLocalizedString(@"lc.container.bookmarkResolutionTimeout", nil) forKey:@"error"];
                     NSError* err = nil;
                     BOOL isStale = false;
                     bookmarkURL = [NSURL URLByResolvingBookmarkData:bookmarkData options:0 relativeToURL:nil bookmarkDataIsStale:&isStale error:&err];
                     bool access = [bookmarkURL startAccessingSecurityScopedResource];
                     if(!bookmarkURL || !access) {
                         NSString* reason = err.localizedDescription;
-                        NSString* message = @"Bookmark resolution failed or unable to access the container. You might need to readd the data storage.";
+                        NSString* message = NSLocalizedString(@"lc.container.bookmarkResolutionFailed", nil);
                         return reason ? [NSString stringWithFormat:@"%@ %@", message, reason] : message;
                     }
                     [lcUserDefaults removeObjectForKey:@"error"];
@@ -522,12 +522,12 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
     if(is32bit) {
         [lcUserDefaults removeObjectForKey:@"LC32BitTranslationLayerLogFile"];
         if (!isJitEnabled) {
-            return @"JIT is required to run 32-bit apps.";
+            return NSLocalizedString(@"lc.bootstrap.jitRequiredFor32Bit", nil);
         }
         
         NSString *selected32BitLayer = guestAppInfo[@"selected32BitEmulator"] ?: [lcSharedDefaults stringForKey:@"LCSelected32BitEmulator"];
         if(selected32BitLayer.length == 0) {
-            appError = @"No 32-bit emulator selected";
+            appError = NSLocalizedString(@"lc.bootstrap.32BitEmulatorNotSelected", nil);
             NSLog(@"[LCBootstrap] %@", appError);
             *path = oldPath;
             return appError;
@@ -537,7 +537,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
             selected32bitLayerBundle = [NSBundle bundleWithPath:[NSString stringWithFormat:@"%@/LiveContainer/Applications/%@", LCSharedUtils.appGroupPath.path, selected32BitLayer]];
         }
         if(!selected32bitLayerBundle) {
-            appError = @"The specified 32-bit emulator app is not found";
+            appError = NSLocalizedString(@"lc.bootstrap.emulatorNotFound", nil);
             NSLog(@"[LCBootstrap] %@", appError);
             *path = oldPath;
             return appError;
@@ -572,7 +572,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
         if (dlerr) {
             appError = @(dlerr);
         } else {
-            appError = @"dlopen: an unknown error occurred";
+            appError = NSLocalizedString(@"lc.bootstrap.dlopenUnknownError", nil);
         }
         NSLog(@"[LCBootstrap] %@", appError);
         *path = oldPath;
@@ -603,7 +603,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
     // Find main()
     appMain = getAppEntryPoint(appHandle);
     if (!appMain) {
-        appError = @"Could not find the main entry point";
+        appError = NSLocalizedString(@"lc.bootstrap.mainEntryPointNotFound", nil);
         NSLog(@"[LCBootstrap] %@", appError);
         *path = oldPath;
         return appError;
@@ -619,7 +619,7 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
         char *argv32[] = {(char*)appExecPath, (char*)*path, NULL};
         ret = appMain(sizeof(argv32)/sizeof(*argv32) - 1, argv32, environ);
     }
-    return [NSString stringWithFormat:@"App returned from its main function with code %d.", ret];
+    return [NSString stringWithFormat:NSLocalizedString(@"lc.bootstrap.appReturnedCodeFormat", nil), ret];
 }
 
 static void exceptionHandler(NSException *exception) {

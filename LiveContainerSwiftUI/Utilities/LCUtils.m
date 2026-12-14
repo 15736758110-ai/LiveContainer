@@ -65,7 +65,7 @@
     [lcUserDefaults removeObjectForKey:@"selectedContainer"];
 
     if(!self.liveProcessBundleIdentifier) {
-        NSError *error = [NSError errorWithDomain:displayName code:2 userInfo:@{NSLocalizedDescriptionKey: @"LiveProcess extension not found. Please reinstall zContainer and select Keep Extensions"}];
+        NSError *error = [NSError errorWithDomain:displayName code:2 userInfo:@{NSLocalizedDescriptionKey: NSLocalizedString(@"lc.multitask.liveProcessNotFound", nil)}];
         if (completionHandler) completionHandler(nil, error);
         return;
     }
@@ -105,9 +105,10 @@
     const char* dlerr = dlerror();
     if (!handle || (uint64_t)handle > 0xf00000000000) {
         if (dlerr) {
-            *error = [NSError errorWithDomain:NSBundle.mainBundle.bundleIdentifier code:1 userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Failed to load ZSign: %s", dlerr]}];
+            NSString *dlerrMessage = [NSString stringWithUTF8String:dlerr];
+            *error = [NSError errorWithDomain:NSBundle.mainBundle.bundleIdentifier code:1 userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:NSLocalizedString(@"lc.signer.zsignLoadFailedFormat", nil), dlerrMessage]}];
         } else {
-            *error = [NSError errorWithDomain:NSBundle.mainBundle.bundleIdentifier code:1 userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Failed to load ZSign: An unknown error occurred."]}];
+            *error = [NSError errorWithDomain:NSBundle.mainBundle.bundleIdentifier code:1 userInfo:@{NSLocalizedDescriptionKey: NSLocalizedString(@"lc.signer.zsignLoadUnknownError", nil)}];
         }
         NSLog(@"[LC] %s", dlerr);
         return;
@@ -233,7 +234,7 @@
         } else if (checkCodeSignature([tmpLibPath UTF8String])) {
             completionHandler(YES, signError);
         } else {
-            completionHandler(NO, [NSError errorWithDomain:NSBundle.mainBundle.bundleIdentifier code:2 userInfo:@{NSLocalizedDescriptionKey: @"lc.signer.latestCertificateInvalidErr"}]);
+            completionHandler(NO, [NSError errorWithDomain:NSBundle.mainBundle.bundleIdentifier code:2 userInfo:@{NSLocalizedDescriptionKey: NSLocalizedString(@"lc.signer.latestCertificateInvalidErr", nil)}]);
         }
         [NSFileManager.defaultManager removeItemAtPath:tmpLibPath error:nil];
     });

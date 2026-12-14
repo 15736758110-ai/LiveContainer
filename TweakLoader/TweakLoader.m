@@ -15,7 +15,7 @@ static NSString *loadTweakAtURL(NSURL *url) {
         NSDictionary* infoDict = [NSDictionary dictionaryWithContentsOfURL:infoPlistURL];
         NSString* binary = infoDict[@"CFBundleExecutable"];
         if(!binary || ![binary isKindOfClass:NSString.class]) {
-            return [NSString stringWithFormat:@"Unable to load %@: Unable to read Info.Plist", tweak];
+            return [NSString stringWithFormat:NSLocalizedString(@"lc.tweaks.unableToReadInfoPlistFormat", nil), tweak];
         }
         tweakPath = [[url URLByAppendingPathComponent:binary] path];
     }
@@ -30,7 +30,7 @@ static NSString *loadTweakAtURL(NSURL *url) {
         return @(error);
     } else {
         NSLog(@"Error: dlopen(%@): Unknown error because dlerror() returns NULL", tweak);
-        return [NSString stringWithFormat:@"dlopen(%@): unknown error, handle is NULL", tweakPath];
+        return [NSString stringWithFormat:NSLocalizedString(@"lc.tweaks.unknownDlopenErrorFormat", nil), tweakPath];
     }
 }
 
@@ -58,12 +58,12 @@ static void loadTweaksRecursively(NSURL *folderURL, NSMutableArray *errors) {
 
 static void showDlerrAlert(NSString *error) {
     UIWindow *window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Failed to load tweaks" message:error preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"lc.tweaks.loadFailedTitle", nil) message:error preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"lc.common.ok", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
         window.windowScene = nil;
     }];
     [alert addAction:okAction];
-    UIAlertAction* cancelAction = [UIAlertAction actionWithTitle:@"Copy" style:UIAlertActionStyleCancel handler:^(UIAlertAction * action) {
+    UIAlertAction* cancelAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"lc.common.copy", nil) style:UIAlertActionStyleCancel handler:^(UIAlertAction * action) {
         UIPasteboard.generalPasteboard.string = error;
         window.windowScene = nil;
     }];

@@ -49,7 +49,7 @@ int checkCert(NSData *key,
     
     if (!zSignAsset.InitSimple(strPKeyFileData, (int)[key length], nil, 0, strPassword)) {
         ZLog::ClearLogs();
-        completionHandler(2, nil, nil, @"Unable to initialize certificate. Please check your password.");
+        completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.certInitFailedPassword", nil));
         return -1;
     }
     
@@ -61,20 +61,20 @@ int checkCert(NSData *key,
     } else if (0x9b16b75c == issuerHash) {
         brother1 = BIO_new_mem_buf(ZSignAsset::s_szAppleDevCACertG3, (int)strlen(ZSignAsset::s_szAppleDevCACertG3));
     } else {
-        completionHandler(2, nil, nil, @"Unable to determine issuer of the certificate. Is it signed by Apple Developer?");
+        completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.certIssuerUnknown", nil));
         return -2;
     }
     
     if (!brother1)
     {
-        completionHandler(2, nil, nil, @"Unable to initialize issuer certificate.");
+        completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.issuerCertInitFailed", nil));
         return -3;
     }
     
     X509 *issuer = PEM_read_bio_X509(brother1, NULL, 0, NULL);
     
     if (!cert || !issuer) {
-        completionHandler(2, nil, nil, @"Error loading cert or issuer");
+        completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.certOrIssuerLoadError", nil));
         return -4;
     }
 
@@ -82,7 +82,7 @@ int checkCert(NSData *key,
     // Extract OCSP URL from cert
     STACK_OF(ACCESS_DESCRIPTION)* aia = (STACK_OF(ACCESS_DESCRIPTION)*)X509_get_ext_d2i((X509*)cert, NID_info_access, 0, 0);
     if (!aia) {
-        completionHandler(2, nil, nil, @"No AIA (OCSP) extension found in certificate");
+        completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.certNoAIAExtension", nil));
         return -5;
     }
     
@@ -99,7 +99,7 @@ int checkCert(NSData *key,
 
     
     if (!uri) {
-        completionHandler(2, nil, nil, @"No OCSP URI found in certificate.");
+        completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.certNoOCSPURI", nil));
         return -6;
     }
 
@@ -141,7 +141,7 @@ int checkCert(NSData *key,
             OCSP_RESPONSE *resp = 0;
             d2i_OCSP_RESPONSE(&resp, (const unsigned char**)&respBytes, data.length);
             if(!resp) {
-                completionHandler(2, nil, nil, @"Failed to decode OCSP response.");
+                completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.ocspResponseDecodeFailed", nil));
                 return;
             }
             OCSP_BASICRESP *basic = OCSP_response_get1_basic(resp);
@@ -176,7 +176,7 @@ int checkCert(NSData *key,
             
             
         } else {
-            completionHandler(2, nil, nil, @"Invalid response or no data");
+            completionHandler(2, nil, nil, NSLocalizedString(@"lc.signer.invalidOCSPResponse", nil));
             return;
         }
     }];
@@ -200,7 +200,7 @@ int checkCert(NSData *key,
         if (!ret) {
             delete pSignAsset;
             NSError* initError = [NSError errorWithDomain:@"Failed to Sign" code:-1 userInfo:@{
-                NSLocalizedDescriptionKey: @"Failed to initialize zSignAsset. Maybe wrong password?"
+                NSLocalizedDescriptionKey: NSLocalizedString(@"lc.signer.zsignAssetInitFailed", nil)
             }];
             dispatch_async(dispatch_get_main_queue(), ^{
                 completionHandler(NO, initError);
@@ -221,11 +221,11 @@ int checkCert(NSData *key,
                 refreshFile(machoPath);
                 if (!macho->Init(machoPath.UTF8String)) {
                     ZLog::ErrorV(">>> Invalid mach-o file! %s\n", machoPath.UTF8String);
-                    errorMsg = [NSString stringWithFormat:@"Invalid mach-o file! %@", machoPath];
+                    errorMsg = [NSString stringWithFormat:NSLocalizedString(@"lc.signer.invalidMachOFormat", nil), machoPath];
                 } else {
                     bool bRet = macho->Sign(pSignAsset, true, strBundleId, "", "", "");
                     if (!bRet) {
-                        errorMsg = [NSString stringWithFormat:@"Failed to Sign %@", machoPath];
+                        errorMsg = [NSString stringWithFormat:NSLocalizedString(@"lc.signer.signMachOFormat", nil), machoPath];
                     } else {
                         refreshFile(machoPath);
                     }

@@ -75,7 +75,7 @@ extension HomeRouter {
         let task = SecTaskCreateFromSelf(nil)
         guard let value = SecTaskCopyValueForEntitlement(task, "application-identifier" as CFString, nil),
               let appIdentifier = value.takeRetainedValue() as? String else {
-            launchProblem = "Unable to determine application-identifier"
+            launchProblem = "lc.homeRouter.applicationIdentifierDetermineFailed".loc
             return
         }
 
@@ -127,7 +127,7 @@ extension HomeRouter {
         }
 
         guard let bookmark = LCUtils.bookmark(for: LCPath.docPath) else {
-            launchProblem = "Failed to create bookmark for Documents folder?"
+            launchProblem = "lc.homeRouter.documentsBookmarkCreateFailed".loc
             return
         }
         LCUtils.appGroupUserDefault.set(bookmark, forKey: "LCLaunchExtensionPrivateDocBookmark")

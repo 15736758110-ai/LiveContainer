@@ -192,7 +192,7 @@ struct LCAppSettingsView: View {
                                     // Store the Base64-encoded string of the file content
                                     model.jitLaunchScriptJs = data.base64EncodedString()
                                 } catch {
-                                    errorInfo = "Failed to read file: \(error.localizedDescription)"
+                                    errorInfo = "lc.appSettings.readFileFailedFormat".localizeWithFormat(error.localizedDescription)
                                     errorShow = true
                                 }
                             }
@@ -553,7 +553,7 @@ struct LCAppSettingsView: View {
         do {
             let url = try result.get()
             guard url.startAccessingSecurityScopedResource() else {
-                errorInfo = "unable to access directory, startAccessingSecurityScopedResource returns false"
+                errorInfo = "lc.appSettings.directoryAccessFailed".loc
                 errorShow = true
                 return
             }
@@ -572,7 +572,7 @@ struct LCAppSettingsView: View {
             }
             
             guard let bookmark = LCUtils.bookmark(for: url) else {
-                errorInfo = "Unable to generate a bookmark for the selected URL!"
+                errorInfo = "lc.appSettings.bookmarkGenerationFailed".loc
                 errorShow = true
                 return
             }
@@ -866,7 +866,7 @@ extension LCAppSettingsView : LCContainerViewDelegate {
             }
 
         } catch {
-            errorInfo = "Cannot create Library/Preferences folder!".loc
+            errorInfo = "lc.appSettings.preferencesFolderCreateFailed".loc
             errorShow = true
         }
         return container.containerURL

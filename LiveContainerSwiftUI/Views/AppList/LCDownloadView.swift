@@ -183,10 +183,10 @@ class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
             if (200...299).contains(statusCode) {
                 completeCallback(session, location, nil)
             } else {
-                completeCallback(session, location, NSError(domain: "", code: statusCode, userInfo: [NSLocalizedDescriptionKey: "HTTP Error: \(statusCode)"]))
+                completeCallback(session, location, NSError(domain: "", code: statusCode, userInfo: [NSLocalizedDescriptionKey: "lc.download.httpErrorFormat".localizeWithFormat(String(statusCode))]))
             }
         } else {
-            completeCallback(session, location, NSError(domain: "", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid response"]))
+            completeCallback(session, location, NSError(domain: "", code: -1, userInfo: [NSLocalizedDescriptionKey: "lc.download.invalidResponse".loc]))
         }
         
 

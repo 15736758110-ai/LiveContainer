@@ -37610,6 +37610,960 @@
           }
         }
       }
+    },
+    "lc.multitask.liveProcessNotFound" : {
+      "comment" : "Error shown when the LiveProcess app extension is missing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiveProcess extension not found. Please reinstall zContainer and select Keep Extensions"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 LiveProcess 扩展。请重新安装 zContainer，并选择保留扩展。"
+          }
+        }
+      }
+    },
+    "lc.signer.zsignLoadFailedFormat" : {
+      "comment" : "Error shown when the ZSign library cannot be loaded. %@ contains the loader error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to load ZSign: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加载 ZSign 失败：%@"
+          }
+        }
+      }
+    },
+    "lc.signer.zsignLoadUnknownError" : {
+      "comment" : "Error shown when ZSign cannot be loaded and no loader error is available.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to load ZSign: An unknown error occurred."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加载 ZSign 失败：发生未知错误。"
+          }
+        }
+      }
+    },
+    "lc.signer.zsignAssetInitFailed" : {
+      "comment" : "Error shown when the signing certificate asset cannot be initialized.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to initialize zSignAsset. Maybe wrong password?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初始化 zSignAsset 失败。密码可能不正确？"
+          }
+        }
+      }
+    },
+    "lc.signer.invalidMachOFormat" : {
+      "comment" : "Error shown when a Mach-O executable cannot be opened. %@ is the file path.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid Mach-O file! %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无效的 Mach-O 文件！%@"
+          }
+        }
+      }
+    },
+    "lc.signer.signMachOFormat" : {
+      "comment" : "Error shown when signing a Mach-O file fails. %@ is the file path.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to sign %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "签名失败：%@"
+          }
+        }
+      }
+    },
+    "lc.multitask.appLaunchCrashed" : {
+      "comment" : "Error shown when the multitasking child process crashes before the app opens.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to start app. The child process crashed unexpectedly."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动应用失败。子进程意外崩溃。"
+          }
+        }
+      }
+    },
+    "lc.download.httpErrorFormat" : {
+      "comment" : "Download HTTP error. %@ is the HTTP status code.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP Error: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP 错误：%@"
+          }
+        }
+      }
+    },
+    "lc.download.invalidResponse" : {
+      "comment" : "Download error shown when the server response cannot be parsed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid response"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "响应无效"
+          }
+        }
+      }
+    },
+    "lc.appSettings.readFileFailedFormat" : {
+      "comment" : "File read error. %@ contains the underlying system error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to read file: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取文件失败：%@"
+          }
+        }
+      }
+    },
+    "lc.jitlessSetup.teamIdentifierReadFailed" : {
+      "comment" : "Diagnostic error shown when the team-identifier entitlement cannot be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to read com.apple.developer.team-identifier"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 com.apple.developer.team-identifier"
+          }
+        }
+      }
+    },
+    "lc.appSettings.directoryAccessFailed" : {
+      "comment" : "Data storage import error shown when a security-scoped URL cannot be accessed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to access the directory; startAccessingSecurityScopedResource returned false."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法访问目录；startAccessingSecurityScopedResource 返回 false。"
+          }
+        }
+      }
+    },
+    "lc.appSettings.bookmarkGenerationFailed" : {
+      "comment" : "Data storage import error shown when a security-scoped bookmark cannot be created.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to generate a bookmark for the selected URL."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法为所选 URL 生成书签。"
+          }
+        }
+      }
+    },
+    "lc.appSettings.preferencesFolderCreateFailed" : {
+      "comment" : "Container error shown when the Preferences folder cannot be created.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot create the Library/Preferences folder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法创建 Library/Preferences 文件夹。"
+          }
+        }
+      }
+    },
+    "lc.jitEnabler.stosDebugMissing" : {
+      "comment" : "JIT setup error shown when the shared StosDebug app is not installed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosDebug was not found. Install it first and switch it to the shared app."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 StosDebug。请先安装，并将它切换为共享应用。"
+          }
+        }
+      }
+    },
+    "lc.jitEnabler.stikJITMissing" : {
+      "comment" : "JIT setup error shown when the shared StikJIT app is not installed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StikJIT was not found. Install it first and switch it to the shared app."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 StikJIT。请先安装，并将它切换为共享应用。"
+          }
+        }
+      }
+    },
+    "lc.container.bookmarkResolutionFailed" : {
+      "comment" : "Container storage error shown when a bookmark cannot be resolved or accessed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bookmark resolution failed, or the container could not be accessed. You may need to add the data storage again."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "书签解析失败，或无法访问容器。可能需要重新添加数据存储。"
+          }
+        }
+      }
+    },
+    "lc.container.bookmarkResolutionTimeout" : {
+      "comment" : "Container storage error shown when bookmark resolution times out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bookmark resolution timed out. Is the data storage offline?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "书签解析超时。数据存储是否处于离线状态？"
+          }
+        }
+      }
+    },
+    "lc.tweaks.loadFailedTitle" : {
+      "comment" : "Alert title shown when one or more tweaks fail to load.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to load tweaks"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加载插件失败"
+          }
+        }
+      }
+    },
+    "lc.tweaks.unableToReadInfoPlistFormat" : {
+      "comment" : "Tweak framework load error. %@ is the tweak name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to load %@: Unable to read Info.plist"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法加载 %@：无法读取 Info.plist"
+          }
+        }
+      }
+    },
+    "lc.tweaks.unknownDlopenErrorFormat" : {
+      "comment" : "Tweak load error when dlopen returns no error message. %@ is the file path.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dlopen(%@): unknown error; handle is NULL"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dlopen(%@)：发生未知错误，句柄为空"
+          }
+        }
+      }
+    },
+    "lc.appInfo.infoPlistNotFound" : {
+      "comment" : "Signing error shown when an installed app has no Info.plist.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info.plist not found"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 Info.plist"
+          }
+        }
+      }
+    },
+    "lc.appInfo.appEncrypted" : {
+      "comment" : "Install error shown when the guest app executable is encrypted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app you tried to install is encrypted. Please provide a decrypted app."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尝试安装的应用已加密。请提供已解密的应用。"
+          }
+        }
+      }
+    },
+    "lc.webClip.payloadDescriptionFormat" : {
+      "comment" : "Web Clip profile description. %@ is the app name and %@ is its folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web Clip for launching %@ (%@) in zContainer"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于在 zContainer 中打开 %@（%@）的网页图标"
+          }
+        }
+      }
+    },
+    "lc.webClip.consentTextFormat" : {
+      "comment" : "Web Clip profile consent text. %@ is the app name and %@ is its folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This profile installs a web clip which opens %@ (%@) in zContainer"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此描述文件将安装一个网页图标，用于在 zContainer 中打开 %@（%@）"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.requiresJitLessCertificate" : {
+      "comment" : "Launch error shown on iOS 26 when no signing certificate is available.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT-less mode is required since iOS 26, and it needs the certificate that signed this app. Install this app with Zeus and let it use Zeus's certificate, or import a certificate in Settings."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26 起需要免 JIT 模式，且必须使用签署本应用的证书。请通过 Zeus 安装本应用并使用 Zeus 的证书，或在设置中导入证书。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.jitNotEnabled" : {
+      "comment" : "Launch error shown when JIT is unavailable and no certificate is configured.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT was not enabled. If you want to use zContainer without JIT, set up JIT-less mode in Settings."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未启用 JIT。如果想在无 JIT 下使用 zContainer，请在设置中配置免 JIT 模式。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.appBundleNotFound" : {
+      "comment" : "Launch error shown when the guest app info plist cannot be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App bundle not found! Unable to read LCAppInfo.plist."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到应用包，无法读取 LCAppInfo.plist。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.appNotFound" : {
+      "comment" : "Launch error shown when the guest app bundle cannot be loaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App not found"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到应用。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.containerNotFound" : {
+      "comment" : "Launch error shown when no container is selected or stored.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container not found!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到容器。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.executablePathNotFound" : {
+      "comment" : "Launch error shown when the guest app has no executable path.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app's executable path was not found. Try force re-signing or reinstalling this app."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到应用可执行文件路径。请尝试强制重新签名，或重新安装本应用。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.jitRequiredFor32Bit" : {
+      "comment" : "Launch error shown when a 32-bit app runs without JIT.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT is required to run 32-bit apps."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行 32 位应用需要 JIT。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.32BitEmulatorNotSelected" : {
+      "comment" : "Launch error shown when no 32-bit emulator is selected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No 32-bit emulator selected"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选择 32 位模拟器。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.emulatorNotFound" : {
+      "comment" : "Launch error shown when the selected 32-bit emulator bundle is missing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The specified 32-bit emulator app was not found"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到指定的 32 位模拟器应用。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.dlopenUnknownError" : {
+      "comment" : "Launch error shown when dlopen fails without an error message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dlopen: an unknown error occurred"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dlopen：发生未知错误。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.mainEntryPointNotFound" : {
+      "comment" : "Launch error shown when the guest main() entry point cannot be found.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not find the main entry point"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 main 入口函数。"
+          }
+        }
+      }
+    },
+    "lc.bootstrap.appReturnedCodeFormat" : {
+      "comment" : "Launch error after the guest app exits. %d is the exit code.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app returned from its main function with code %d."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用的 main 函数返回代码 %d。"
+          }
+        }
+      }
+    },
+    "lc.sharedUtils.appGroupDataRestoreFailed" : {
+      "comment" : "Error shown when shared app data cannot be moved back because the app group is unavailable.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zContainer could not move the shared app data back because it cannot access the app group. Check the JIT-less diagnostics page in zContainer Settings for details."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zContainer 无法访问 App Group，因此无法把共享应用的数据移回。请在 zContainer 设置的免 JIT 诊断页面查看详情。"
+          }
+        }
+      }
+    },
+    "lc.appInfo.corruptedDisplayName" : {
+      "comment" : "Fallback app name shown when the guest bundle has no display name, bundle name, or executable name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Corrupted, Please Reinstall This App"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用已损坏，请重新安装此应用"
+          }
+        }
+      }
+    },
+    "lc.jitlessDiag.entitlementLoadFailed" : {
+      "comment" : "Diagnostics message shown when entitlements cannot be loaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to load entitlements."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加载权限失败。"
+          }
+        }
+      }
+    },
+    "lc.jitlessDiag.liveProcessNotInstalled" : {
+      "comment" : "Diagnostics message shown when the LiveProcess extension executable is missing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiveProcess is not installed."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未安装 LiveProcess。"
+          }
+        }
+      }
+    },
+    "lc.jitlessDiag.zContainerEntitlements" : {
+      "comment" : "Navigation title for the host app entitlements diagnostics page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zContainer Entitlements"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zContainer 权限"
+          }
+        }
+      }
+    },
+    "lc.jitlessDiag.liveProcessEntitlements" : {
+      "comment" : "Navigation title for the LiveProcess extension entitlements diagnostics page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiveProcess Entitlements"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiveProcess 权限"
+          }
+        }
+      }
+    },
+    "lc.homeRouter.applicationIdentifierDetermineFailed" : {
+      "comment" : "Launch problem shown when application-identifier entitlement cannot be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to determine the application-identifier entitlement."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 application-identifier 权限。"
+          }
+        }
+      }
+    },
+    "lc.homeRouter.documentsBookmarkCreateFailed" : {
+      "comment" : "Launch problem shown when a bookmark for the Documents folder cannot be created.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to create a bookmark for the Documents folder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法为 Documents 文件夹创建书签。"
+          }
+        }
+      }
+    },
+    "lc.signer.certInitFailedPassword" : {
+      "comment" : "Certificate validation error when the certificate or password cannot be initialized.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to initialize the certificate. Please check your password."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法初始化证书，请检查密码。"
+          }
+        }
+      }
+    },
+    "lc.signer.certIssuerUnknown" : {
+      "comment" : "Certificate validation error when the issuer is not an Apple Developer certificate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to determine the certificate issuer. Is it signed by Apple Developer?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法识别证书签发者。该证书是否由 Apple Developer 签发？"
+          }
+        }
+      }
+    },
+    "lc.signer.issuerCertInitFailed" : {
+      "comment" : "Certificate validation error when the issuer certificate cannot be initialized.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to initialize the issuer certificate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法初始化签发者证书。"
+          }
+        }
+      }
+    },
+    "lc.signer.certOrIssuerLoadError" : {
+      "comment" : "Certificate validation error when the certificate or issuer cannot be loaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error loading the certificate or issuer"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加载证书或签发者失败"
+          }
+        }
+      }
+    },
+    "lc.signer.certNoAIAExtension" : {
+      "comment" : "Certificate validation error when the AIA/OCSP extension is missing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No AIA (OCSP) extension found in the certificate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "证书中未找到 AIA（OCSP）扩展"
+          }
+        }
+      }
+    },
+    "lc.signer.certNoOCSPURI" : {
+      "comment" : "Certificate validation error when no OCSP URI exists.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No OCSP URI found in the certificate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "证书中未找到 OCSP 地址。"
+          }
+        }
+      }
+    },
+    "lc.signer.ocspResponseDecodeFailed" : {
+      "comment" : "Certificate validation error when the OCSP response cannot be decoded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to decode the OCSP response."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法解析 OCSP 响应。"
+          }
+        }
+      }
+    },
+    "lc.signer.invalidOCSPResponse" : {
+      "comment" : "Certificate validation error when the OCSP response is empty or invalid.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid response or no data"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "响应无效或没有数据"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
