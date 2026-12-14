@@ -214,10 +214,12 @@ struct HomeMetrics: Equatable {
             // The first of a full dock's four icons, one and a half steps
             // above the dock's middle, starts no higher than the first row,
             // so Done leaves its minus badge clear too.
+            let dockHeight = dockFrame.height - CGFloat(24.0 * scale)
+            let dockCenterOffset = CGFloat(iconSize / 2.0 + top)
             dockPitch = min(
                 HomeDesign.columnPitch * scale,
-                (dockFrame.height - 24 * scale) / 4,
-                (dockFrame.midY - iconSize / 2 - top) / 1.5
+                Double(dockHeight / CGFloat(4.0)),
+                Double((dockFrame.midY - dockCenterOffset) / CGFloat(1.5))
             )
         } else if isDockFlush {
             // An iPhone with a Home button: iOS's layout for its screen, with

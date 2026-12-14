@@ -208,17 +208,17 @@ struct HomeWidgetResize: Equatable {
             return points
         }
         let (start, end) = (points[0], points[1])
-        let dx = end.x - start.x
-        let dy = end.y - start.y
-        let half = HomeWidgetDesign.resizeBandHalfWidth
+        let dx = Double(end.x - start.x)
+        let dy = Double(end.y - start.y)
+        let half = CGFloat(HomeWidgetDesign.resizeBandHalfWidth)
         let offset: CGPoint
         if dx == 0 {
             offset = CGPoint(x: half, y: 0)
         } else if dy == 0 {
             offset = CGPoint(x: 0, y: half)
         } else {
-            let angle = atan(dy / dx)
-            offset = CGPoint(x: half * cos(angle), y: half * sin(angle))
+            let angle = atan2(dy, dx)
+            offset = CGPoint(x: half * CGFloat(cos(angle)), y: half * CGFloat(sin(angle)))
         }
         return [
             CGPoint(x: start.x + offset.x, y: start.y - offset.y),
